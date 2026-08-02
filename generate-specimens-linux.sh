@@ -9,6 +9,7 @@ assert_availability_binary dd
 assert_availability_binary hformat
 assert_availability_binary mkfs.hfsplus
 assert_availability_binary mknod
+assert_availability_binary modprobe
 
 SPECIMENS_PATH="specimens/hformat"
 

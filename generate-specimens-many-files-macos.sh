@@ -27,10 +27,6 @@ mkdir -p ${SPECIMENS_PATH}
 
 set -e
 
-DEVICE_NUMBER=`diskutil list | grep -e '^/dev/disk' | tail -n 1 | sed 's?^/dev/disk??;s? .*$??'`
-
-VOLUME_DEVICE_NUMBER=$(( ${DEVICE_NUMBER} + 1 ))
-
 for NUMBER_OF_FILES in 100 1000 10000 100000
 do
 	if test ${NUMBER_OF_FILES} -eq 100000
@@ -65,10 +61,7 @@ do
 		fi
 	done
 
-	# Sleep to prevent "resource busy" warning.
-	sleep 3
-
-	hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+	detach_image "${IMAGE_FILE}.dmg"
 
 	IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_FILES}_files_case_sensitive"
 
@@ -91,10 +84,7 @@ do
 		fi
 	done
 
-	# Sleep to prevent "resource busy" warning.
-	sleep 3
-
-	hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+	detach_image "${IMAGE_FILE}.dmg"
 done
 
 exit ${EXIT_SUCCESS}

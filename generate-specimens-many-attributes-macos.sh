@@ -27,10 +27,6 @@ mkdir -p ${SPECIMENS_PATH}
 
 set -e
 
-DEVICE_NUMBER=`diskutil list | grep -e '^/dev/disk' | tail -n 1 | sed 's?^/dev/disk??;s? .*$??'`
-
-VOLUME_DEVICE_NUMBER=$(( ${DEVICE_NUMBER} + 1 ))
-
 # Note that versions of Mac OS before 10.13 not support "sort -V"
 MINIMUM_VERSION=`echo "${SHORT_VERSION} 10.7" | tr ' ' '\n' | sed 's/[.]//' | sort -n | head -n 1`
 
@@ -60,10 +56,7 @@ do
 		fi
 	done
 
-	# Sleep to prevent "resource busy" warning.
-	sleep 3
-
-	hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+	detach_image "${IMAGE_FILE}.dmg"
 
 	IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_ATTRIBUTES}_attributes_case_sensitive"
 
@@ -89,10 +82,7 @@ do
 		fi
 	done
 
-	# Sleep to prevent "resource busy" warning.
-	sleep 3
-
-	hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+	detach_image "${IMAGE_FILE}.dmg"
 done
 
 exit ${EXIT_SUCCESS}

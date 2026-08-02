@@ -25,7 +25,7 @@ jobs:
         DEBIAN_FRONTEND: noninteractive
       run: |
         apt update -q
-        apt install -y hfsprogs hfsutils sudo
+        apt install -y hfsprogs hfsutils kmod sudo
     - name: Generate test data
       env:
         LANG: en_US.UTF-8
@@ -40,6 +40,10 @@ jobs:
     runs-on: macos-latest
     steps:
     - uses: actions/checkout@v6
+    - name: Install dependencies
+      run: |
+        brew update -q
+        brew install -q afsctool || true
     - name: Generate test data
       run: |
         ./generate-specimens-macos.sh

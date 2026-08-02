@@ -27,10 +27,6 @@ mkdir -p ${SPECIMENS_PATH}
 
 set -e
 
-DEVICE_NUMBER=`diskutil list | grep -e '^/dev/disk' | tail -n 1 | sed 's?^/dev/disk??;s? .*$??'`
-
-VOLUME_DEVICE_NUMBER=$(( ${DEVICE_NUMBER} + 1 ))
-
 IMAGE_FILE="${SPECIMENS_PATH}/hfsplus"
 
 echo "Creating: case-insensitive HFS+"
@@ -40,10 +36,7 @@ hdiutil attach "${IMAGE_FILE}.dmg"
 
 create_test_file_entries "/Volumes/TestVolume"
 
-# Sleep to prevent "resource busy" warning.
-sleep 3
-
-hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+detach_image "${IMAGE_FILE}.dmg"
 
 IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_case_sensitive"
 
@@ -54,10 +47,7 @@ hdiutil attach "${IMAGE_FILE}.dmg"
 
 create_test_file_entries "/Volumes/TestVolume"
 
-# Sleep to prevent "resource busy" warning.
-sleep 3
-
-hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+detach_image "${IMAGE_FILE}.dmg"
 
 # Note that versions of Mac OS before 10.13 not support "sort -V"
 MINIMUM_VERSION=`echo "${SHORT_VERSION} 10.7" | tr ' ' '\n' | sed 's/[.]//' | sort -n | head -n 1`
@@ -74,10 +64,7 @@ then
 
 	create_test_file_entries "/Volumes/TestVolume"
 
-	# Sleep to prevent "resource busy" warning.
-	sleep 3
-
-	hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+	detach_image "${IMAGE_FILE}.dmg"
 
 	IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_journaled_case_sensitive"
 
@@ -88,10 +75,7 @@ then
 
 	create_test_file_entries "/Volumes/TestVolume"
 
-	# Sleep to prevent "resource busy" warning.
-	sleep 3
-
-	hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+	detach_image "${IMAGE_FILE}.dmg"
 fi
 
 exit ${EXIT_SUCCESS}
