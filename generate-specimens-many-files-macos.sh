@@ -11,19 +11,19 @@ assert_availability_binary mkfifo
 assert_availability_binary mknod
 assert_availability_binary sw_vers
 
-MACOS_VERSION=`sw_vers -productVersion`
-SHORT_VERSION=`echo "${MACOS_VERSION}" | sed 's/^\([0-9][0-9]*[.][0-9][0-9]*\).*$/\1/'`
+MACOS_VERSION=$(sw_vers -productVersion)
+SHORT_VERSION=$(echo "${MACOS_VERSION}" | sed 's/^\([0-9][0-9]*[.][0-9][0-9]*\).*$/\1/')
 
 SPECIMENS_PATH="specimens/${MACOS_VERSION}-many-files"
 
-if test -d ${SPECIMENS_PATH}
+if test -d "${SPECIMENS_PATH}"
 then
     echo "Specimens directory: ${SPECIMENS_PATH} already exists."
 
     exit ${EXIT_FAILURE}
 fi
 
-mkdir -p ${SPECIMENS_PATH}
+mkdir -p "${SPECIMENS_PATH}"
 
 set -e
 
@@ -51,13 +51,13 @@ do
 
     # Create additional files
     # Note that Mac OS 10.4 has no seq
-    for (( NUMBER=2; NUMBER <= ${NUMBER_OF_FILES}; NUMBER++ ))
+    for (( NUMBER=2; NUMBER <= NUMBER_OF_FILES; NUMBER++ ))
     do
-        if test $(( ${NUMBER} % 2 )) -eq 0
+        if test $(( NUMBER % 2 )) -eq 0
         then
-            touch /Volumes/TestVolume/testdir1/TestFile${NUMBER}
+            touch "/Volumes/TestVolume/testdir1/TestFile${NUMBER}"
         else
-            touch /Volumes/TestVolume/testdir1/testfile${NUMBER}
+            touch "/Volumes/TestVolume/testdir1/testfile${NUMBER}"
         fi
     done
 
@@ -74,13 +74,13 @@ do
 
     # Create additional files
     # Note that Mac OS 10.4 has no seq
-    for (( NUMBER=2; NUMBER <= ${NUMBER_OF_FILES}; NUMBER++ ))
+    for (( NUMBER=2; NUMBER <= NUMBER_OF_FILES; NUMBER++ ))
     do
-        if test $(( ${NUMBER} % 2 )) -eq 0
+        if test $(( NUMBER % 2 )) -eq 0
         then
-            touch /Volumes/TestVolume/testdir1/TestFile${NUMBER}
+            touch "/Volumes/TestVolume/testdir1/TestFile${NUMBER}"
         else
-            touch /Volumes/TestVolume/testdir1/testfile${NUMBER}
+            touch "/Volumes/TestVolume/testdir1/testfile${NUMBER}"
         fi
     done
 

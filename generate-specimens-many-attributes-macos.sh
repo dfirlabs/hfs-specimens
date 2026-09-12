@@ -11,25 +11,26 @@ assert_availability_binary mkfifo
 assert_availability_binary mknod
 assert_availability_binary sw_vers
 
-MACOS_VERSION=`sw_vers -productVersion`
-SHORT_VERSION=`echo "${MACOS_VERSION}" | sed 's/^\([0-9][0-9]*[.][0-9][0-9]*\).*$/\1/'`
+MACOS_VERSION=$(sw_vers -productVersion)
+SHORT_VERSION=$(echo "${MACOS_VERSION}" | sed 's/^\([0-9][0-9]*[.][0-9][0-9]*\).*$/\1/')
 
 SPECIMENS_PATH="specimens/${MACOS_VERSION}-many-attributes"
 
-if test -d ${SPECIMENS_PATH}
+if test -d "${SPECIMENS_PATH}"
 then
     echo "Specimens directory: ${SPECIMENS_PATH} already exists."
 
     exit ${EXIT_FAILURE}
 fi
 
-mkdir -p ${SPECIMENS_PATH}
+mkdir -p "${SPECIMENS_PATH}"
 
 set -e
 
 # Note that versions of Mac OS before 10.13 not support "sort -V"
-MINIMUM_VERSION=`echo "${SHORT_VERSION} 10.7" | tr ' ' '\n' | sed 's/[.]//' | sort -n | head -n 1`
+MINIMUM_VERSION=$(echo "${SHORT_VERSION} 10.7" | tr ' ' '\n' | sed 's/[.]//' | sort -n | head -n 1)
 
+# shellcheck disable=SC2043
 for NUMBER_OF_ATTRIBUTES in 100
 do
     IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_ATTRIBUTES}_attributes"
@@ -45,7 +46,7 @@ do
     touch /Volumes/TestVolume/testdir1/many_xattrs
 
     # Note that Mac OS 10.4 has no seq
-    for (( NUMBER=1; NUMBER <= ${NUMBER_OF_ATTRIBUTES}; NUMBER++ ))
+    for (( NUMBER=1; NUMBER <= NUMBER_OF_ATTRIBUTES; NUMBER++ ))
     do
         if test "${MINIMUM_VERSION}" != "107"
         then
@@ -71,7 +72,7 @@ do
     touch /Volumes/TestVolume/testdir1/many_xattrs
 
     # Note that Mac OS 10.4 has no seq
-    for (( NUMBER=1; NUMBER <= ${NUMBER_OF_ATTRIBUTES}; NUMBER++ ))
+    for (( NUMBER=1; NUMBER <= NUMBER_OF_ATTRIBUTES; NUMBER++ ))
     do
         if test "${MINIMUM_VERSION}" != "107"
         then

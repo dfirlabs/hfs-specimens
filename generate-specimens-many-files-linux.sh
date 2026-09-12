@@ -28,7 +28,7 @@ CURRENT_UID=$( id -u )
 
 MOUNT_POINT="/mnt/hfs"
 
-sudo mkdir -p ${MOUNT_POINT}
+sudo mkdir -p "${MOUNT_POINT}"
 
 set +e
 
@@ -57,54 +57,54 @@ else
         IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_FILES}_files.raw"
 
         echo "Creating: case-insensitive HFS+; with: ${NUMBER_OF_FILES} files"
-        dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null
+        dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
         mkfs.hfsplus -U ${UID} -v "hfsplus_test" ${IMAGE_FILE}
 
-        sudo mount -o loop,rw,gid=${CURRENT_GID},uid=${CURRENT_UID} ${IMAGE_FILE} ${MOUNT_POINT}
+        sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
 
-        sudo chown ${USERNAME} ${MOUNT_POINT}
+        sudo chown "${USERNAME}" "${MOUNT_POINT}"
 
-        create_test_file_entries ${MOUNT_POINT}
+        create_test_file_entries "${MOUNT_POINT}"
 
         # Create additional files
-        for NUMBER in `seq 3 ${NUMBER_OF_FILES}`
+        for NUMBER in $(seq 3 ${NUMBER_OF_FILES})
         do
-            if test $(( ${NUMBER} % 2 )) -eq 0
+            if test $(( NUMBER % 2 )) -eq 0
             then
-                touch ${MOUNT_POINT}/testdir1/TestFile${NUMBER}
+                touch "${MOUNT_POINT}/testdir1/TestFile${NUMBER}"
             else
-                touch ${MOUNT_POINT}/testdir1/testfile${NUMBER}
+                touch "${MOUNT_POINT}/testdir1/testfile${NUMBER}"
             fi
         done
 
-        sudo umount ${MOUNT_POINT}
+        sudo umount "${MOUNT_POINT}"
 
         IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_FILES}_files_case_sensitive.raw"
 
         echo "Creating: case-sensitive HFS+; with: ${NUMBER_OF_FILES} files"
-        dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( ${IMAGE_SIZE} / ${SECTOR_SIZE} )) 2> /dev/null
+        dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
         mkfs.hfsplus -s -U ${UID} -v "hfsplus_test" ${IMAGE_FILE}
 
-        sudo mount -o loop,rw,gid=${CURRENT_GID},uid=${CURRENT_UID} ${IMAGE_FILE} ${MOUNT_POINT}
+        sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
 
-        sudo chown ${USERNAME} ${MOUNT_POINT}
+        sudo chown "${USERNAME}" "${MOUNT_POINT}"
 
-        create_test_file_entries ${MOUNT_POINT}
+        create_test_file_entries "${MOUNT_POINT}"
 
         # Create additional files
-        for NUMBER in `seq 3 ${NUMBER_OF_FILES}`
+        for NUMBER in $(seq 3 ${NUMBER_OF_FILES})
         do
-            if test $(( ${NUMBER} % 2 )) -eq 0
+            if test $(( NUMBER % 2 )) -eq 0
             then
-                touch ${MOUNT_POINT}/testdir1/TestFile${NUMBER}
+                touch "${MOUNT_POINT}/testdir1/TestFile${NUMBER}"
             else
-                touch ${MOUNT_POINT}/testdir1/testfile${NUMBER}
+                touch "${MOUNT_POINT}/testdir1/testfile${NUMBER}"
             fi
         done
 
-        sudo umount ${MOUNT_POINT}
+        sudo umount "${MOUNT_POINT}"
     done
 fi
 

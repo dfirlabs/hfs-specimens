@@ -11,19 +11,19 @@ assert_availability_binary mkfifo
 assert_availability_binary mknod
 assert_availability_binary sw_vers
 
-MACOS_VERSION=`sw_vers -productVersion`
-SHORT_VERSION=`echo "${MACOS_VERSION}" | sed 's/^\([0-9][0-9]*[.][0-9][0-9]*\).*$/\1/'`
+MACOS_VERSION=$(sw_vers -productVersion)
+SHORT_VERSION=$(echo "${MACOS_VERSION}" | sed 's/^\([0-9][0-9]*[.][0-9][0-9]*\).*$/\1/')
 
 SPECIMENS_PATH="specimens/${MACOS_VERSION}"
 
-if test -d ${SPECIMENS_PATH}
+if test -d "${SPECIMENS_PATH}"
 then
     echo "Specimens directory: ${SPECIMENS_PATH} already exists."
 
     exit ${EXIT_FAILURE}
 fi
 
-mkdir -p ${SPECIMENS_PATH}
+mkdir -p "${SPECIMENS_PATH}"
 
 set -e
 
@@ -50,7 +50,7 @@ create_test_file_entries "/Volumes/TestVolume"
 detach_image "${IMAGE_FILE}.dmg"
 
 # Note that versions of Mac OS before 10.13 not support "sort -V"
-MINIMUM_VERSION=`echo "${SHORT_VERSION} 10.7" | tr ' ' '\n' | sed 's/[.]//' | sort -n | head -n 1`
+MINIMUM_VERSION=$(echo "${SHORT_VERSION} 10.7" | tr ' ' '\n' | sed 's/[.]//' | sort -n | head -n 1)
 
 # Note that creating a HFS+ file system with journaling fails on Mac OS 10.4
 if test "${MINIMUM_VERSION}" = "107"
