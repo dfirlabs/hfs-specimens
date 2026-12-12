@@ -47,9 +47,9 @@ else
     IMAGE_FILE="${SPECIMENS_PATH}/hfs.raw"
 
     echo "Creating: case-insensitive HFS"
-    dd if=/dev/zero of=${IMAGE_FILE} bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
+    dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
-    hformat -f -l "hfs_test" ${IMAGE_FILE} 0
+    hformat -f -l "hfs_test" "${IMAGE_FILE}" 0
 
     sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
 
@@ -81,9 +81,9 @@ else
     IMAGE_FILE="${SPECIMENS_PATH}/hfsplus.raw"
 
     echo "Creating: case-insensitive HFS+"
-    dd if=/dev/zero of=${IMAGE_FILE} bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
+    dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
-    mkfs.hfsplus -U ${UID} -v "hfsplus_test" ${IMAGE_FILE}
+    mkfs.hfsplus -U "${UID}" -v "hfsplus_test" "${IMAGE_FILE}"
 
     sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
 
@@ -94,9 +94,9 @@ else
     IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_case_sensitive.raw"
 
     echo "Creating: case-sensitive HFS+"
-    dd if=/dev/zero of=${IMAGE_FILE} bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
+    dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
-    mkfs.hfsplus -s -U ${UID} -v "hfsplus_test" ${IMAGE_FILE}
+    mkfs.hfsplus -s -U "${UID}" -v "hfsplus_test" "${IMAGE_FILE}"
 
     sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
 
@@ -110,11 +110,11 @@ else
         IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_block_${BLOCK_SIZE}.raw"
 
         echo "Creating: case-insensitive HFS+; block size: ${BLOCK_SIZE}"
-        dd if=/dev/zero of=${IMAGE_FILE} bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
+        dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
-        mkfs.hfsplus -b ${BLOCK_SIZE} -U ${UID} -v "hfsplus_test" ${IMAGE_FILE}
+        mkfs.hfsplus -b "${BLOCK_SIZE}" -U "${UID}" -v "hfsplus_test" "${IMAGE_FILE}"
 
-    sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
+        sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
 
         create_test_file_entries "${MOUNT_POINT}"
 

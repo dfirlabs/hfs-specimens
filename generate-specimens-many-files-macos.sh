@@ -43,7 +43,7 @@ do
     IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_FILES}_files"
 
     echo "Creating: case-insensitive HFS+; with: ${NUMBER_OF_FILES} files"
-    hdiutil create -fs 'HFS+' -size ${IMAGE_SIZE} -type UDIF -volname TestVolume "${IMAGE_FILE}"
+    hdiutil create -fs 'HFS+' -size "${IMAGE_SIZE}" -type UDIF -volname TestVolume "${IMAGE_FILE}"
 
     hdiutil attach "${IMAGE_FILE}.dmg"
 
@@ -66,7 +66,7 @@ do
     IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_FILES}_files_case_sensitive"
 
     echo "Creating: case-sensitive HFS+; with: ${NUMBER_OF_FILES} files"
-    hdiutil create -fs 'Case-sensitive HFS+' -size ${IMAGE_SIZE} -type UDIF -volname TestVolume "${IMAGE_FILE}"
+    hdiutil create -fs 'Case-sensitive HFS+' -size "${IMAGE_SIZE}" -type UDIF -volname TestVolume "${IMAGE_FILE}"
 
     hdiutil attach "${IMAGE_FILE}.dmg"
 

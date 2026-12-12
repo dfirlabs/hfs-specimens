@@ -11,14 +11,14 @@ assert_availability_binary mknod
 
 SPECIMENS_PATH="specimens/mkfs.hfsplus-many-files"
 
-if test -d ${SPECIMENS_PATH}
+if test -d "${SPECIMENS_PATH}"
 then
     echo "Specimens directory: ${SPECIMENS_PATH} already exists."
 
     exit ${EXIT_FAILURE}
 fi
 
-mkdir -p ${SPECIMENS_PATH}
+mkdir -p "${SPECIMENS_PATH}"
 
 set -e
 
@@ -57,9 +57,9 @@ else
         IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_FILES}_files.raw"
 
         echo "Creating: case-insensitive HFS+; with: ${NUMBER_OF_FILES} files"
-        dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
+        dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
-        mkfs.hfsplus -U ${UID} -v "hfsplus_test" ${IMAGE_FILE}
+        mkfs.hfsplus -U "${UID}" -v "hfsplus_test" "${IMAGE_FILE}"
 
         sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
 
@@ -83,9 +83,9 @@ else
         IMAGE_FILE="${SPECIMENS_PATH}/hfsplus_${NUMBER_OF_FILES}_files_case_sensitive.raw"
 
         echo "Creating: case-sensitive HFS+; with: ${NUMBER_OF_FILES} files"
-        dd if=/dev/zero of=${IMAGE_FILE} bs=${SECTOR_SIZE} count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
+        dd if=/dev/zero of="${IMAGE_FILE}" bs="${SECTOR_SIZE}" count=$(( IMAGE_SIZE / SECTOR_SIZE )) 2> /dev/null
 
-        mkfs.hfsplus -s -U ${UID} -v "hfsplus_test" ${IMAGE_FILE}
+        mkfs.hfsplus -s -U "${UID}" -v "hfsplus_test" "${IMAGE_FILE}"
 
         sudo mount -o loop,rw,gid="${CURRENT_GID}",uid="${CURRENT_UID}" "${IMAGE_FILE}" "${MOUNT_POINT}"
 

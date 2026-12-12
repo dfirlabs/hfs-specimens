@@ -63,24 +63,24 @@ VOLUME_DEVICE_NUMBER=$(( DEVICE_NUMBER + 1 ))
 IMAGE_NAME="hfsplus_unicode_files"
 IMAGE_SIZE="32M"
 
-hdiutil create -fs 'HFS+' -size ${IMAGE_SIZE} -type UDIF -volname TestVolume "${SPECIMENS_PATH}/${IMAGE_NAME}"
+hdiutil create -fs 'HFS+' -size "${IMAGE_SIZE}" -type UDIF -volname TestVolume "${SPECIMENS_PATH}/${IMAGE_NAME}"
 
 hdiutil attach "${SPECIMENS_PATH}/${IMAGE_NAME}.dmg"
 
 create_test_file_entries_unicode "/Volumes/TestVolume"
 
-hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+hdiutil detach "disk${VOLUME_DEVICE_NUMBER}"
 
 # Create raw disk image with a case-sensitive HFS+ file system and files for individual Unicode characters
 IMAGE_NAME="hfsplus_unicode_files_case_sensitive"
 IMAGE_SIZE="32M"
 
-hdiutil create -fs 'Case-sensitive HFS+' -size ${IMAGE_SIZE} -type UDIF -volname TestVolume "${SPECIMENS_PATH}/${IMAGE_NAME}"
+hdiutil create -fs 'Case-sensitive HFS+' -size "${IMAGE_SIZE}" -type UDIF -volname TestVolume "${SPECIMENS_PATH}/${IMAGE_NAME}"
 
 hdiutil attach "${SPECIMENS_PATH}/${IMAGE_NAME}.dmg"
 
 create_test_file_entries_unicode "/Volumes/TestVolume"
 
-hdiutil detach disk${VOLUME_DEVICE_NUMBER}
+hdiutil detach "disk${VOLUME_DEVICE_NUMBER}"
 
 exit ${EXIT_SUCCESS}

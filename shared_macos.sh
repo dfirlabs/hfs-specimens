@@ -5,7 +5,10 @@
 EXIT_SUCCESS=0
 EXIT_FAILURE=1
 
-AFSCTOOL=$(which afsctool)
+# `|| true` so a missing optional afsctool cannot abort a caller that sources this file
+# with errexit already enabled: a failing command substitution in an assignment is fatal
+# there, and the probe writes nothing, so the script would die here with no message.
+AFSCTOOL=$(command -v afsctool || true)
 
 # Checks the availability of a binary and exits if not available.
 #
@@ -16,7 +19,7 @@ assert_availability_binary()
 {
     local BINARY=$1
 
-    which "${BINARY}"
+    which "${BINARY}" > /dev/null 2>&1
     if test $? -ne ${EXIT_SUCCESS}
     then
         echo "Missing binary: ${BINARY}"
@@ -133,27 +136,27 @@ create_test_file_entries()
     then
         # Create a file that uses HFS+ compression (decmpfs) compression method 3
         echo "My compressed file" > "${MOUNT_POINT}/testdir1/compressed1"
-        ${AFSCTOOL} -c -T ZLIB "${MOUNT_POINT}/testdir1/compressed1"
+        "${AFSCTOOL}" -c -T ZLIB "${MOUNT_POINT}/testdir1/compressed1"
 
         # Create a file that uses HFS+ compression (decmpfs) compression method 4
         ditto --nohfsCompression LICENSE "${MOUNT_POINT}/testdir1/compressed2"
-        ${AFSCTOOL} -c -T ZLIB "${MOUNT_POINT}/testdir1/compressed2"
+        "${AFSCTOOL}" -c -T ZLIB "${MOUNT_POINT}/testdir1/compressed2"
 
         # Create a file that uses HFS+ compression (decmpfs) compression method 7
         echo "My compressed file" > "${MOUNT_POINT}/testdir1/compressed3"
-        ${AFSCTOOL} -c -T LZVN "${MOUNT_POINT}/testdir1/compressed3"
+        "${AFSCTOOL}" -c -T LZVN "${MOUNT_POINT}/testdir1/compressed3"
 
         # Create a file that uses HFS+ compression (decmpfs) compression method 8
         ditto --nohfsCompression LICENSE "${MOUNT_POINT}/testdir1/compressed4"
-        ${AFSCTOOL} -c -T LZVN "${MOUNT_POINT}/testdir1/compressed4"
+        "${AFSCTOOL}" -c -T LZVN "${MOUNT_POINT}/testdir1/compressed4"
 
         # Create a file that uses HFS+ compression (decmpfs) compression method 11
         echo "My compressed file" > "${MOUNT_POINT}/testdir1/compressed5"
-        ${AFSCTOOL} -c -T LZFSE "${MOUNT_POINT}/testdir1/compressed5"
+        "${AFSCTOOL}" -c -T LZFSE "${MOUNT_POINT}/testdir1/compressed5"
 
         # Create a file that uses HFS+ compression (decmpfs) compression method 12
         ditto --nohfsCompression LICENSE "${MOUNT_POINT}/testdir1/compressed6"
-        ${AFSCTOOL} -c -T LZFSE "${MOUNT_POINT}/testdir1/compressed6"
+        "${AFSCTOOL}" -c -T LZFSE "${MOUNT_POINT}/testdir1/compressed6"
 
     elif test "${MINIMUM_VERSION}" != "107"
     then

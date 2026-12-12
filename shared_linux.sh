@@ -58,28 +58,28 @@ create_test_file_entries_hfs()
     # ln: failed to create symbolic link: Operation not permitted
 
     # Create a file with an UTF-8 NFC encoded filename
-    FILE_NAME=$(printf "%s/nfc_t\xc3\xa9stfil\xc3\xa8" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/nfc_t\xc3\xa9stfil\xc3\xa8" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with an UTF-8 NFD encoded filename
-    FILE_NAME=$(printf "%s/nfd_te\xcc\x81stfile\xcc\x80" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/nfd_te\xcc\x81stfile\xcc\x80" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with an UTF-8 NFD encoded filename
-    FILE_NAME=$(printf "%s/nfd_\xc2\xbe" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/nfd_\xc2\xbe" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with an UTF-8 NFKD encoded filename
-    FILE_NAME=$(printf "%s/nfkd_3\xe2\x81\x844" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/nfkd_3\xe2\x81\x844" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with filename that requires case folding if
     # the file system is case-insensitive
-    FILE_NAME=$(printf "%s/case_folding_\xc2\xb5" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/case_folding_\xc2\xb5" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with a forward slash
-    FILE_NAME=$(printf "%s/forward:slash" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/forward:slash" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # TODO: Create a file with a resource fork with content
@@ -131,28 +131,28 @@ create_test_file_entries()
     ln -s "${MOUNT_POINT}/testdir1" "${MOUNT_POINT}/directory_symboliclink1"
 
     # Create a file with an UTF-8 NFC encoded filename
-    FILE_NAME=$(printf "%s/nfc_t\xc3\xa9stfil\xc3\xa8" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/nfc_t\xc3\xa9stfil\xc3\xa8" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with an UTF-8 NFD encoded filename
-    FILE_NAME=$(printf "%s/nfd_te\xcc\x81stfile\xcc\x80" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/nfd_te\xcc\x81stfile\xcc\x80" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with an UTF-8 NFD encoded filename
-    FILE_NAME=$(printf "%s/nfd_\xc2\xbe" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/nfd_\xc2\xbe" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with an UTF-8 NFKD encoded filename
-    FILE_NAME=$(printf "%s/nfkd_3\xe2\x81\x844" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/nfkd_3\xe2\x81\x844" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with filename that requires case folding if
     # the file system is case-insensitive
-    FILE_NAME=$(printf "%s/case_folding_\xc2\xb5" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/case_folding_\xc2\xb5" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # Create a file with a forward slash
-    FILE_NAME=$(printf "%s/forward:slash" "${MOUNT_PATH}")
+    FILE_NAME=$(printf "%s/forward:slash" "${MOUNT_POINT}")
     touch "${FILE_NAME}"
 
     # TODO: Create a file with a resource fork with content
